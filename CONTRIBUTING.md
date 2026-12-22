@@ -20,8 +20,8 @@ make. That mistake is the real proposal.
 ## Getting set up
 
 ```bash
-git clone https://github.com/Premchand006/AI-assistant-skills
-cd AI-assistant-skills
+git clone https://github.com/Premchand006/silicon-skills
+cd silicon-skills
 python3 -m pip install -r requirements-dev.txt
 make check        # or run the tools/ scripts it lists one by one
 ```

@@ -1,11 +1,11 @@
 cff-version: 1.2.0
 message: "If you use these skills or their eval harness in research or a write-up, please cite the repository."
-title: "AI-assistant-skills: measured agent skills for open silicon, embedded firmware and edge AI"
+title: "silicon-skills: measured agent skills for open silicon, embedded firmware and edge AI"
 type: software
 authors:
   - alias: Premchand006
-repository-code: "https://github.com/Premchand006/AI-assistant-skills"
-url: "https://github.com/Premchand006/AI-assistant-skills"
+repository-code: "https://github.com/Premchand006/silicon-skills"
+url: "https://github.com/Premchand006/silicon-skills"
 license: MIT
 version: 0.2.0
 abstract: >-

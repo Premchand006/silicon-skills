@@ -66,7 +66,7 @@ def eval_counts(names: list[str]) -> tuple[int, int, int]:
 
 
 def linked_skills(text: str) -> set[str]:
-    # The lookbehind keeps ".../AI-assistant-skills/blob/" from reading as a skill.
+    # The lookbehind keeps ".../silicon-skills/blob/" from reading as a skill.
     return set(re.findall(r"(?<![\w-])skills/([a-z0-9][a-z0-9-]*)/", text))
 
 
@@ -121,7 +121,7 @@ def main() -> int:
     cff = ROOT / "CITATION.cff"
     if cff.is_file():
         data = yaml.safe_load(cff.read_text(encoding="utf-8")) or {}
-        if "AI-assistant-skills" not in str(data.get("repository-code", "")):
+        if "silicon-skills" not in str(data.get("repository-code", "")):
             errors.append("CITATION.cff: repository-code should point at the GitHub repo")
 
     # Plugin manifests

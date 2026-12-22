@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+### Changed
+
+- Repository renamed from `AI-assistant-skills` to `silicon-skills`, and the
+  marketplace with it, so the install command is now
+  `/plugin install <skill>@silicon-skills`. Old GitHub URLs redirect; anyone
+  who added the old marketplace should run
+  `/plugin marketplace add Premchand006/silicon-skills` again.
+
 ### Added
 
 - First recorded eval run (claude-sonnet-5, 223 transcripts): 44/47 usefulness
@@ -11,7 +19,7 @@
   session is text-only, so a baseline cannot read this repo's SKILL.md files
   and neither mode stalls announcing tool calls it cannot make.
 - Every skill is now its own Claude Code plugin in the marketplace
-  (`/plugin install <skill>@ai-assistant-skills`), alongside the all-in-one
+  (`/plugin install <skill>@silicon-skills`), alongside the all-in-one
   `silicon-skills`. `tools/check_docs_sync.py` fails if a skill has no entry.
   The README install section covers the plugin, `npx skills add --skill`, and
   which folder (personal or project) to copy a skill into.

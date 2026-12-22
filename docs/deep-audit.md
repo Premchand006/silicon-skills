@@ -1,4 +1,4 @@
-# Deep Audit: `Premchand006/AI-assistant-skills`
+# Deep Audit: `Premchand006/silicon-skills`
 
 **Audit scope:** main-branch source snapshot reviewed on 2026-10-16, including every Python and shell script, CI workflow, dependency file, plugin manifest, skill definition, evaluation suite, fixture, and contributor document. This repository is **not an OSINT, web-scraping, or intelligence-collection system**. It is a compact Claude Agent Skills plugin for RTL, CDC, OpenLane/Sky130, embedded firmware, ONNX/TFLite Micro, and skill evaluation. Agent skills are self-contained instruction/reference/script bundles loaded when relevant, which matches this repository’s actual architecture.[^1]
 
@@ -12,7 +12,7 @@
 
 There is no HTTP crawler, browser automation, DOM parser, feed collector, search API, proxy layer, CAPTCHA handler, robots parser, URL frontier, or OSINT target model anywhere in the repository. Consequently, rate-limit resilience, CAPTCHA behavior, DOM-change tolerance, robots compliance, user-agent rotation, and collection throughput are **not applicable to the current codebase**. Adding user-agent rotation would be a category error rather than a quick win.
 
-The only network-capable path is the optional model-evaluation runner in [`evals/eval_runner.py`](https://github.com/Premchand006/AI-assistant-skills/blob/main/evals/eval_runner.py):
+The only network-capable path is the optional model-evaluation runner in [`evals/eval_runner.py`](https://github.com/Premchand006/silicon-skills/blob/main/evals/eval_runner.py):
 
 - `ReplayRunner` reads committed Markdown transcripts.
 - `CliRunner` invokes `claude -p` once per case using `subprocess.run(..., shell=False)`.
@@ -31,7 +31,7 @@ For static checkers it is:
 
 This is appropriate for a seven-skill repository, but it is not designed as a large-scale data pipeline:
 
-- [`evals/eval_runner.py`](https://github.com/Premchand006/AI-assistant-skills/blob/main/evals/eval_runner.py) runs suites, cases, on/off modes, and discovery prompts sequentially. A full live run therefore launches many serial model requests with no repository-level concurrency, checkpoint scheduler, queue, or explicit 429/backoff policy.
+- [`evals/eval_runner.py`](https://github.com/Premchand006/silicon-skills/blob/main/evals/eval_runner.py) runs suites, cases, on/off modes, and discovery prompts sequentially. A full live run therefore launches many serial model requests with no repository-level concurrency, checkpoint scheduler, queue, or explicit 429/backoff policy.
 - The API runner relies on SDK behavior and adds no explicit handling for 429, 5xx, timeout, connection reset, quota exhaustion, or partial completion. The CLI runner has a 900-second timeout but does not catch `TimeoutExpired` or retry failed calls.
 - A CLI failure is converted to non-empty text beginning with `[runner error]`. Because availability is computed as `bool(text)`, the failed request is treated as an available response and sent through graders rather than recorded as an operational error.
 - Static checkers read complete source files into memory and several recursively traverse directories with `rglob`. That is simple and fast for normal RTL/firmware trees, but there are no file-count, file-size, depth, symlink, timeout, or memory limits for hostile or very large inputs.
@@ -41,8 +41,8 @@ This is appropriate for a seven-skill repository, but it is not designed as a la
 
 A clean-environment execution exposed two concrete pipeline failures:
 
-1. `python tools/test_scripts.py` produced **7/8 passes**. The failing case was `openlane-sky130-flow / failed run`, because `evals/fixtures/openlane/runs` does not exist in the repository snapshot. The likely cause is the unanchored `runs/` rule in [`.gitignore`](https://github.com/Premchand006/AI-assistant-skills/blob/main/.gitignore), which also ignores the nested fixture path.
-2. `python tools/smoke_imports.py` compiled all 13 scripts but failed the ONNX quantization smoke path. `onnxruntime.quantization.quant_pre_process()` attempted symbolic shape inference and raised an import error because `sympy` is not declared in [`requirements-dev.txt`](https://github.com/Premchand006/AI-assistant-skills/blob/main/requirements-dev.txt).
+1. `python tools/test_scripts.py` produced **7/8 passes**. The failing case was `openlane-sky130-flow / failed run`, because `evals/fixtures/openlane/runs` does not exist in the repository snapshot. The likely cause is the unanchored `runs/` rule in [`.gitignore`](https://github.com/Premchand006/silicon-skills/blob/main/.gitignore), which also ignores the nested fixture path.
+2. `python tools/smoke_imports.py` compiled all 13 scripts but failed the ONNX quantization smoke path. `onnxruntime.quantization.quant_pre_process()` attempted symbolic shape inference and raised an import error because `sympy` is not declared in [`requirements-dev.txt`](https://github.com/Premchand006/silicon-skills/blob/main/requirements-dev.txt).
 
 `python evals/eval_runner.py --runner replay` reported **152 missing transcript operations**, correctly displayed every result as “not run,” wrote `evals/out/results.json`, and exited with code 0. The honesty of the table is good; the success exit code is unsuitable for an evidence gate.
 
@@ -90,7 +90,7 @@ Add a mandatory `transcript_sanitize.py` stage that rejects likely secrets, emai
 
 No direct shell injection was found in Python subprocess calls because argument arrays and `shell=False` are used. A static Bandit scan reported seven low-severity subprocess/import findings and no medium- or high-severity findings. Two narrower risks remain:
 
-- [`skills/rtl-verilog-lint/scripts/lint_rtl.sh`](https://github.com/Premchand006/AI-assistant-skills/blob/main/skills/rtl-verilog-lint/scripts/lint_rtl.sh) concatenates discovered filenames into a Yosys command-language string passed with `yosys -p`. Shell quoting prevents shell injection, but an attacker-controlled filename containing Yosys metacharacters may alter the Yosys script. Generate a temporary `.ys` file with safely escaped/validated paths, reject control characters, or pass a controlled file list through a safer interface.
+- [`skills/rtl-verilog-lint/scripts/lint_rtl.sh`](https://github.com/Premchand006/silicon-skills/blob/main/skills/rtl-verilog-lint/scripts/lint_rtl.sh) concatenates discovered filenames into a Yosys command-language string passed with `yosys -p`. Shell quoting prevents shell injection, but an attacker-controlled filename containing Yosys metacharacters may alter the Yosys script. Generate a temporary `.ys` file with safely escaped/validated paths, reject control characters, or pass a controlled file list through a safer interface.
 - `evals/eval_runner.py` constructs transcript paths from skill-directory names and YAML case IDs without verifying containment under the transcript root. A malicious case ID containing `../` can cause `--record` to write outside the intended directory. Resolve the destination and enforce `destination.is_relative_to(record_root.resolve())`; validate IDs against a conservative slug regex.
 
 The shell wrappers should also use `--` before user-supplied file paths where supported and reject filenames beginning with `-` for tools that lack an end-of-options delimiter.
