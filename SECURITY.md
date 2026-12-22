@@ -3,7 +3,7 @@
 ## Reporting a vulnerability
 
 Report security problems privately through GitHub's
-[private vulnerability reporting](https://github.com/Premchand006/AI-assistant-skills/security/advisories/new)
+[private vulnerability reporting](https://github.com/Premchand006/silicon-skills/security/advisories/new)
 for this repository. Do not open a public issue for something exploitable.
 Expect an acknowledgement within a week.
 

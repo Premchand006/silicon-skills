@@ -29,7 +29,7 @@ it is whether it beats the same model without it — and that is answerable.
    it.
 
 The `../../` commands need a clone of the full repository
-(github.com/Premchand006/AI-assistant-skills); `new_skill.py` runs on its own.
+(github.com/Premchand006/silicon-skills); `new_skill.py` runs on its own.
 
 ```bash
 python3 scripts/new_skill.py my-skill-name      # scaffold with evals in place

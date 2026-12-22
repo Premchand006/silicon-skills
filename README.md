@@ -1,8 +1,8 @@
-# AI-assistant-skills
+# silicon-skills
 
 **Your AI assistant writes Verilog that simulates and won't synthesise, and firmware that passes on the bench and fails in the field. These skills teach it the difference, and ship checkers that catch it when it forgets.**
 
-[![checks](https://github.com/Premchand006/AI-assistant-skills/actions/workflows/test.yml/badge.svg)](https://github.com/Premchand006/AI-assistant-skills/actions/workflows/test.yml)
+[![checks](https://github.com/Premchand006/silicon-skills/actions/workflows/test.yml/badge.svg)](https://github.com/Premchand006/silicon-skills/actions/workflows/test.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 ![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)
 ![Skills: 12](https://img.shields.io/badge/skills-12-informational.svg)
@@ -14,9 +14,9 @@ They're plain `SKILL.md` folders. Install them as a Claude Code plugin, or
 into Codex, Cursor, Copilot and other agents with `npx skills`.
 
 ```bash
-/plugin marketplace add Premchand006/AI-assistant-skills
-/plugin install silicon-skills@ai-assistant-skills      # all twelve
-/plugin install rtl-verilog-lint@ai-assistant-skills    # or just one
+/plugin marketplace add Premchand006/silicon-skills
+/plugin install silicon-skills@silicon-skills      # all twelve
+/plugin install rtl-verilog-lint@silicon-skills    # or just one
 ```
 
 **Contents:** [What it catches](#what-it-catches) ·
@@ -151,26 +151,26 @@ whose description matches what you asked.
 
 | You want | Run |
 |---|---|
-| One skill in Claude Code | `/plugin install rtl-verilog-lint@ai-assistant-skills` |
-| All twelve skills in Claude Code | `/plugin install silicon-skills@ai-assistant-skills` |
-| One skill in any agent (Codex, Cursor, Copilot and others) | `npx skills add Premchand006/AI-assistant-skills --skill rtl-verilog-lint` |
+| One skill in Claude Code | `/plugin install rtl-verilog-lint@silicon-skills` |
+| All twelve skills in Claude Code | `/plugin install silicon-skills@silicon-skills` |
+| One skill in any agent (Codex, Cursor, Copilot and others) | `npx skills add Premchand006/silicon-skills --skill rtl-verilog-lint` |
 | A skill your whole team gets from the repo | copy it into `.claude/skills/` and commit it |
 
 **Claude Code plugin.** Add the marketplace once with
-`/plugin marketplace add Premchand006/AI-assistant-skills`, then install by
+`/plugin marketplace add Premchand006/silicon-skills`, then install by
 name. Each skill is its own plugin, and `silicon-skills` is all of them in
 one. Pick one style, not both, or each skill loads twice. `/plugin` browses
 everything the marketplace lists, and
-`/plugin marketplace update ai-assistant-skills` pulls new versions.
+`/plugin marketplace update silicon-skills` pulls new versions.
 
 **`npx skills`, for any agent.** The [skills CLI](https://github.com/vercel-labs/skills)
 reads the standard `skills/<name>/SKILL.md` layout and installs into whichever
 agents you have. It needs Node.js 22.20 or later.
 
 ```bash
-npx skills add Premchand006/AI-assistant-skills --list                         # see what is here
-npx skills add Premchand006/AI-assistant-skills --skill rtl-verilog-lint       # into this project
-npx skills add Premchand006/AI-assistant-skills --skill '*' -g -a claude-code  # all, every project
+npx skills add Premchand006/silicon-skills --list                         # see what is here
+npx skills add Premchand006/silicon-skills --skill rtl-verilog-lint       # into this project
+npx skills add Premchand006/silicon-skills --skill '*' -g -a claude-code  # all, every project
 ```
 
 **By hand.** Each skill is a self-contained folder, and where you put it
@@ -179,13 +179,13 @@ decides who gets it. `~/.claude/skills/<name>/` is just you, in every project.
 you commit it.
 
 ```bash
-git clone --depth 1 https://github.com/Premchand006/AI-assistant-skills
-cp -r AI-assistant-skills/skills/rtl-verilog-lint ~/.claude/skills/          # personal
-cp -r AI-assistant-skills/skills/rtl-verilog-lint your-repo/.claude/skills/  # team
+git clone --depth 1 https://github.com/Premchand006/silicon-skills
+cp -r silicon-skills/skills/rtl-verilog-lint ~/.claude/skills/          # personal
+cp -r silicon-skills/skills/rtl-verilog-lint your-repo/.claude/skills/  # team
 ```
 
 On Windows PowerShell:
-`Copy-Item -Recurse AI-assistant-skills\skills\rtl-verilog-lint $HOME\.claude\skills\`
+`Copy-Item -Recurse silicon-skills\skills\rtl-verilog-lint $HOME\.claude\skills\`
 
 For a chip or firmware repo, the project folder is usually the better choice.
 The skill travels with the code it's about, and a new teammate's assistant has
@@ -198,8 +198,8 @@ The checkers run on their own against the fixtures in this repo. You need
 Python 3.10 or later and nothing else: no EDA tools, no ML libraries.
 
 ```bash
-git clone https://github.com/Premchand006/AI-assistant-skills
-cd AI-assistant-skills
+git clone https://github.com/Premchand006/silicon-skills
+cd silicon-skills
 
 # RTL that simulates but will not synthesise (10 findings)
 python3 skills/rtl-verilog-lint/scripts/check_synthesizable.py \

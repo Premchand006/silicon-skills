@@ -24,7 +24,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SKILLS = ROOT / "skills"
 OUT = ROOT / "dist" / "agensi"
-REPO_URL = "https://github.com/Premchand006/AI-assistant-skills"
+REPO_URL = "https://github.com/Premchand006/silicon-skills"
 
 EXCLUDE_DIRS = {"evals", "__pycache__", ".pytest_cache"}
 EXCLUDE_SUFFIXES = {".pyc", ".pyo"}
